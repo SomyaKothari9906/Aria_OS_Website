@@ -326,18 +326,16 @@ function GLBAvatarModel({ url, scale = 2.8, position = [0, -2.8, 0], autoRotate 
 
 /* ─── Exported Scene Components ─── */
 
-/* Hero Avatar — ARIA OS Default VRM Model */
+/* Hero Avatar — ARIA OS Default VRM Model (waist-up framing) */
 export function HeroAvatarScene({ className, style }) {
   return (
     <div className={className} style={{ width: '100%', height: '100%', ...style }}>
       <Canvas
-        camera={{ position: [0, 0, 4.5], fov: 40 }}
+        camera={{ position: [0, 0.9, 2.5], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
         style={{ background: 'transparent' }}
       >
-        <ResponsiveCamera />
-        
         {/* Lighting */}
         <ambientLight intensity={0.5} />
         <directionalLight position={[5, 8, 5]} intensity={1.2} color="#fff5e6" castShadow />
@@ -349,21 +347,10 @@ export function HeroAvatarScene({ className, style }) {
         <Environment preset="night" />
         <FloatingParticles count={25} />
 
-        {/* VRM Avatar */}
+        {/* VRM Avatar — waist-up */}
         <Suspense fallback={<LoadingSpinner />}>
-          <VRMAvatarModel scale={8} position={[0, -8.5, 0]} />
-          <PlatformRing y={-8.5} />
+          <VRMAvatarModel scale={1.8} position={[0, -1.35, 0]} />
         </Suspense>
-
-        {/* Ground shadow */}
-        <ContactShadows
-          position={[0, -8.5, 0]}
-          opacity={0.4}
-          scale={6}
-          blur={2}
-          far={4}
-          color="#e8c97a"
-        />
 
         {/* Orbit controls — limited interaction for landing page */}
         <OrbitControls
@@ -371,26 +358,25 @@ export function HeroAvatarScene({ className, style }) {
           enablePan={false}
           autoRotate
           autoRotateSpeed={1.2}
-          minPolarAngle={Math.PI / 3}
-          maxPolarAngle={Math.PI / 1.8}
+          minPolarAngle={Math.PI / 2.5}
+          maxPolarAngle={Math.PI / 2}
+          target={[0, 0.9, 0]}
         />
       </Canvas>
     </div>
   )
 }
 
-/* Bottom CTA Avatar — ARIA OS Default VRM Model */
+/* Bottom CTA Avatar — ARIA OS Default VRM Model (waist-up framing) */
 export function BottomAvatarScene({ className, style }) {
   return (
     <div className={className} style={{ width: '100%', height: '100%', ...style }}>
       <Canvas
-        camera={{ position: [0, 0, 4.5], fov: 40 }}
+        camera={{ position: [0, 0.9, 2.5], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
         style={{ background: 'transparent' }}
       >
-        <ResponsiveCamera />
-
         {/* Lighting */}
         <ambientLight intensity={0.5} />
         <directionalLight position={[5, 8, 5]} intensity={1.0} color="#fff5e6" castShadow />
@@ -400,28 +386,19 @@ export function BottomAvatarScene({ className, style }) {
         <Environment preset="night" />
         <FloatingParticles count={20} />
 
-        {/* VRM Avatar */}
+        {/* VRM Avatar — waist-up */}
         <Suspense fallback={<LoadingSpinner />}>
-          <VRMAvatarModel scale={8} position={[0, -8.5, 0]} />
-          <PlatformRing y={-8.5} />
+          <VRMAvatarModel scale={1.8} position={[0, -1.35, 0]} />
         </Suspense>
-
-        <ContactShadows
-          position={[0, -8.5, 0]}
-          opacity={0.3}
-          scale={6}
-          blur={2}
-          far={4}
-          color="#4fd1c7"
-        />
 
         <OrbitControls
           enableZoom={false}
           enablePan={false}
           autoRotate
           autoRotateSpeed={-0.8}
-          minPolarAngle={Math.PI / 3}
-          maxPolarAngle={Math.PI / 1.8}
+          minPolarAngle={Math.PI / 2.5}
+          maxPolarAngle={Math.PI / 2}
+          target={[0, 0.9, 0]}
         />
       </Canvas>
     </div>
